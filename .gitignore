@@ -75,3 +75,5 @@ dump.rdb
 Thumbs.db
 .idea/
 .vs/
+__pycache__/
+*.py[cod]
