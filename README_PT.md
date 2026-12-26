@@ -48,6 +48,9 @@
 
 ## 📑 Índice
 
+> [!IMPORTANT]
+> Use `index.html` e `fale_conosco.html` da raiz do repositório. O formulário atual valida e descarta os valores no navegador. Os diagramas e as descrições de eventos inline abaixo retratam a entrega original. Mantenha `trabalho_des_web.zip` e os arquivos extraídos fora de qualquer site publicado, pois o formulário original pode incluir dados pessoais na URL.
+
 <details>
 <summary>▶️ <strong>Clique para expandir / recolher esta seção</strong></summary>
 
@@ -710,8 +713,8 @@ flowchart LR
 
 ```bash
 # Não há etapa de build. Os arquivos HTML/CSS/JS são servidos como estão.
-# Opcionalmente, descompacte o entregável avaliado para comparar com o repositório:
-unzip trabalho_des_web.zip -d trabalho_des_web_extracted
+# Para consulta histórica, liste os arquivos sem extraí-los:
+unzip -l trabalho_des_web.zip
 ```
 
 ### Execução
@@ -726,11 +729,10 @@ open index.html
 xdg-open index.html
 
 # Opção 2 — servir via HTTP (recomendado, evita peculiaridades do file://)
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # depois navegue para http://localhost:8000/index.html
 
 # Navegue até a página de contato pelo menu, ou diretamente:
-python -m http.server 8000
 # http://localhost:8000/fale_conosco.html
 ```
 
@@ -741,7 +743,7 @@ python -m http.server 8000
 | `index.html` | Ponto de entrada — página inicial com as quatro seções de conteúdo |
 | `fale_conosco.html` | Página de contato com o formulário de validação |
 | `python -m http.server` | Servidor estático local sem dependências |
-| `unzip trabalho_des_web.zip` | Inspecionar o entregável originalmente submetido |
+| `unzip -l trabalho_des_web.zip` | Listar os arquivos da entrega original |
 
 ### Configuração de Build
 
@@ -791,7 +793,7 @@ Este repositório não possui **testes automatizados**: não há `package.json`,
 
 ```bash
 # Não há comando de teste automatizado. Para verificar manualmente:
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # depois abra http://localhost:8000/index.html e siga a checklist abaixo.
 ```
 
@@ -849,7 +851,7 @@ Não há servidor ou runtime de aplicação; os únicos sinais observáveis est�
 
 ```bash
 # Servir localmente e observar requisições
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # depois abra o DevTools > Network enquanto navega
 
 # Validar marcação com as regras do W3C (se o validador estiver instalado)

@@ -48,6 +48,9 @@
 
 ## 📑 Table of Contents
 
+> [!IMPORTANT]
+> Use `index.html` and `fale_conosco.html` from the repository root. The current contact form validates and discards input locally. The diagrams and descriptions of inline handlers below describe the original coursework. Keep `trabalho_des_web.zip` and its extracted files out of any published site because the original form can put personal information in the URL.
+
 <details>
 <summary>▶️ <strong>Click to expand / collapse this section</strong></summary>
 
@@ -710,8 +713,8 @@ flowchart LR
 
 ```bash
 # There is no build step. The HTML/CSS/JS files are served as-is.
-# Optionally, unzip the graded deliverable to compare against the working tree:
-unzip trabalho_des_web.zip -d trabalho_des_web_extracted
+# For historical inspection, list the archived files without extracting them:
+unzip -l trabalho_des_web.zip
 ```
 
 ### Execution
@@ -726,11 +729,10 @@ open index.html
 xdg-open index.html
 
 # Option 2 — serve over HTTP (recommended, avoids file:// quirks)
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # then browse to http://localhost:8000/index.html
 
 # Navigate to the contact page from the nav bar, or directly:
-python -m http.server 8000
 # http://localhost:8000/fale_conosco.html
 ```
 
@@ -741,7 +743,7 @@ python -m http.server 8000
 | `index.html` | Entry point — home page with all four content sections |
 | `fale_conosco.html` | Contact page with the validation form |
 | `python -m http.server` | Zero-dependency local static server |
-| `unzip trabalho_des_web.zip` | Inspect the originally submitted deliverable |
+| `unzip -l trabalho_des_web.zip` | List files in the original submission |
 
 ### Build Configuration
 
@@ -791,7 +793,7 @@ This repository ships **no automated tests**: there is no `package.json`, no tes
 
 ```bash
 # There is no automated test command. To verify manually:
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # then open http://localhost:8000/index.html and exercise the checklist below.
 ```
 
@@ -849,7 +851,7 @@ There is no server or application runtime; the only observable signals are in th
 
 ```bash
 # Serve locally and watch requests
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # then open DevTools > Network while browsing
 
 # Validate markup against the W3C ruleset (if the validator is installed)

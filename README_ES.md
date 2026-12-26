@@ -48,6 +48,9 @@
 
 ## 📑 Tabla de Contenidos
 
+> [!IMPORTANT]
+> Use `index.html` y `fale_conosco.html` de la raíz del repositorio. El formulario actual valida y descarta los valores en el navegador. Los diagramas y las descripciones de eventos en línea que siguen corresponden a la entrega original. Mantenga `trabalho_des_web.zip` y los archivos extraídos fuera de cualquier sitio publicado, ya que el formulario original puede incluir datos personales en la URL.
+
 <details>
 <summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
 
@@ -710,8 +713,8 @@ flowchart LR
 
 ```bash
 # No hay paso de compilación. Los archivos HTML/CSS/JS se sirven tal cual.
-# Opcionalmente, descomprima el entregable calificado para compararlo con el árbol de trabajo:
-unzip trabalho_des_web.zip -d trabalho_des_web_extracted
+# Para una consulta histórica, liste los archivos sin extraerlos:
+unzip -l trabalho_des_web.zip
 ```
 
 ### Ejecución
@@ -726,11 +729,10 @@ open index.html
 xdg-open index.html
 
 # Opción 2 — servir vía HTTP (recomendado, evita peculiaridades de file://)
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # luego navegue a http://localhost:8000/index.html
 
 # Navegue a la página de contacto desde el menú, o directamente:
-python -m http.server 8000
 # http://localhost:8000/fale_conosco.html
 ```
 
@@ -741,7 +743,7 @@ python -m http.server 8000
 | `index.html` | Punto de entrada — página principal con las cuatro secciones de contenido |
 | `fale_conosco.html` | Página de contacto con el formulario de validación |
 | `python -m http.server` | Servidor estático local sin dependencias |
-| `unzip trabalho_des_web.zip` | Inspeccionar el entregable originalmente presentado |
+| `unzip -l trabalho_des_web.zip` | Listar los archivos de la entrega original |
 
 ### Configuración de Compilación
 
@@ -791,7 +793,7 @@ Este repositorio no incluye **pruebas automatizadas**: no hay `package.json`, te
 
 ```bash
 # No hay comando de prueba automatizado. Para verificar manualmente:
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # luego abra http://localhost:8000/index.html y siga la lista de verificación abajo.
 ```
 
@@ -814,7 +816,7 @@ python -m http.server 8000
 
 </details>
 
-## 📊 Métricas & Monitoreo
+## 📊 Métricas & Monitorización
 
 <details>
 <summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
@@ -849,7 +851,7 @@ No hay servidor ni runtime de aplicación; las únicas señales observables est�
 
 ```bash
 # Servir localmente y observar peticiones
-python -m http.server 8000
+python -m http.server 8000 --bind 127.0.0.1
 # luego abra DevTools > Network mientras navega
 
 # Validar el marcado según las reglas del W3C (si el validador está instalado)
